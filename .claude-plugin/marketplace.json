@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "sensolus-plugins",
+  "description": "The Sensolus plugin for Claude.",
+  "owner": {
+    "name": "Sensolus"
+  },
+  "plugins": [
+    {
+      "name": "sensolus",
+      "source": "./",
+      "description": "Ask Claude about your Sensolus trackers, assets and geozones: the Sensolus connector plus a skill for large exports from the Sensolus REST API."
+    }
+  ]
+}

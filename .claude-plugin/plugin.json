@@ -1,0 +1,25 @@
+{
+  "name": "sensolus",
+  "displayName": "Sensolus",
+  "version": "1.0.0",
+  "description": "Ask Claude about your Sensolus trackers, assets and geozones. Connects the Sensolus MCP server and adds a skill that calls the Sensolus REST API (v2) directly for large exports: location history, geozone visits, sensor data, shock events and device messages.",
+  "author": {
+    "name": "Sensolus",
+    "url": "https://www.sensolus.com/"
+  },
+  "homepage": "https://www.sensolus.com/",
+  "repository": "https://github.com/sensolus/claude-plugin",
+  "license": "MIT",
+  "documentationUrl": "https://doc.sensolus.com/",
+  "supportUrl": "https://www.sensolus.com/support-desk/",
+  "privacyPolicyUrl": "https://www.sensolus.com/legal/privacy-policy/",
+  "termsOfServiceUrl": "https://www.sensolus.com/legal/terms-of-service/",
+  "keywords": [
+    "sensolus",
+    "asset tracking",
+    "iot",
+    "trackers",
+    "geozones",
+    "fleet"
+  ]
+}

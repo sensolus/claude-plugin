@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sensolus": {
+      "type": "http",
+      "url": "https://mcp.agents.sensolus.com/mcp"
+    }
+  }
+}
