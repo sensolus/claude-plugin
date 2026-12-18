@@ -137,10 +137,9 @@ mcp_tool: get_login_info
 → response contains { apiToken: "<token>", ... }
 ```
 
-Use the returned token for all `curl` calls:
+Use the returned token for all `curl` calls, in place of `YOUR_KEY` in the examples:
 ```bash
-API_KEY="<apiToken-from-get_login_info>"
-curl -s "https://cloud.sensolus.com/rest/api/v2/devices?apiKey=$API_KEY&limit=10"
+curl -s "https://cloud.sensolus.com/rest/api/v2/devices?apiKey=YOUR_KEY&limit=10"
 ```
 
 If the `get_login_info` call fails or the connector is not connected, fall back to Option B.
@@ -171,8 +170,8 @@ Regardless of source, the key/token is passed as a **query parameter** on every 
 The spec served by `GET /api/v2/openapi.json` is generated **for the calling API key**: it only contains the endpoints, parameters and schemas that this account is allowed to use. A spec downloaded with one key is not valid for another. So the workflow is always: **get auth → download the spec → move on**.
 
 ```bash
-API_KEY="<token-or-api-key-from-step-1>"
-SPEC=$(python3 /path/to/skill/scripts/fetch_openapi.py --api-key "$API_KEY" | tail -n 1)
+# YOUR_KEY = the token or API key from Step 1
+SPEC=$(python3 /path/to/skill/scripts/fetch_openapi.py --api-key "YOUR_KEY" | tail -n 1)
 echo "$SPEC"   # e.g. /tmp/sensolus_openapi_ab12cd34ef56.json
 ```
 
@@ -298,7 +297,7 @@ Before making any call, read the relevant endpoint from the spec downloaded in S
 
 ```bash
 # Quick endpoint lookup - search by keyword
-SPEC=$(python3 /path/to/skill/scripts/fetch_openapi.py --api-key "$API_KEY" | tail -n 1)
+SPEC=$(python3 /path/to/skill/scripts/fetch_openapi.py --api-key "YOUR_KEY" | tail -n 1)
 python3 -c "
 import json, sys
 with open('$SPEC') as f:
@@ -918,7 +917,7 @@ EOF
 To inspect a specific endpoint's full schema from the spec:
 
 ```bash
-SPEC=$(python3 /path/to/skill/scripts/fetch_openapi.py --api-key "$API_KEY" | tail -n 1)
+SPEC=$(python3 /path/to/skill/scripts/fetch_openapi.py --api-key "YOUR_KEY" | tail -n 1)
 python3 - "$SPEC" << 'EOF'
 import json, sys
 with open(sys.argv[1]) as f:

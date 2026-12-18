@@ -16,7 +16,7 @@ Behaviour:
     - Default output: $TMPDIR/sensolus_openapi_<key-hash>.json (one cache per key)
     - Reuses an existing file younger than --max-age-hours (default 24) unless --force
     - Prints the path of the spec on stdout (last line) so callers can capture it:
-          SPEC=$(python3 fetch_openapi.py --api-key "$API_KEY" | tail -n 1)
+          SPEC=$(python3 fetch_openapi.py --api-key "YOUR_KEY" | tail -n 1)
 """
 
 import argparse
